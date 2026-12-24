@@ -64,6 +64,9 @@ func run():
 				quit(1)
 				return
 			var start: int = ui.trial.started
+			if not check_pause_audio(ui):
+				quit(1)
+				return
 			ui.get_node("Pause")._paused_at -= 3500
 			if not press(ui,"Продолжить") or paused or ui.trial.started < start + 3500:
 				quit(1)
@@ -117,8 +120,41 @@ func run():
 	if not main.get_node("Menu").visible or main.has_node("Battle"):
 		quit(1)
 		return
-	print("Bloodbound UI passed: intro, both arsenals, duel, rematch, defense, prayer, layout, return to menu")
+	print("Bloodbound UI passed: intro, both arsenals, duel, pause audio, rematch, defense, prayer, layout, return to menu")
 	quit()
+
+func check_pause_audio(ui) -> bool:
+	var pause := ui.get_node("Pause") as Control
+	var settings := pause.get_node("AudioSettings") as Control
+	var mixer = root.get_node("GameAudio")
+	var start: int = ui.trial.started
+	for use_escape in [false, true]:
+		var open := pause.get_node("Settings") as Button
+		if not open.is_visible_in_tree() or open.disabled or not open.can_process():
+			push_error("Audio settings unavailable during pause")
+			return false
+		open.pressed.emit()
+		if not paused or not settings.is_visible_in_tree() or ui.trial.can_process():
+			push_error("Opening audio settings should keep the QTE paused")
+			return false
+		for row in ["Music", "Sfx"]:
+			var slider := settings.get_node("Panel/%s/Slider" % row) as HSlider
+			if not slider.is_visible_in_tree() or not slider.can_process() or not slider.editable \
+					or slider.value != mixer.level(row.to_lower()):
+				push_error("Unavailable or stale audio slider: " + row)
+				return false
+		if use_escape:
+			var escape := InputEventKey.new()
+			escape.keycode = KEY_ESCAPE
+			escape.pressed = true
+			root.push_input(escape)
+		else:
+			if not press(settings, "Назад"):
+				return false
+		if settings.visible or not paused or not pause.visible or ui.s.phase != "qte" or ui.trial.started != start:
+			push_error("Closing audio settings should return to pause without advancing the QTE")
+			return false
+	return true
 
 func check_intro(ui) -> bool:
 	var arena = ui.get_node("Arena")

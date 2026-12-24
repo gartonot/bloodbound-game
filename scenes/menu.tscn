@@ -3,6 +3,10 @@
 [ext_resource type="Texture2D" path="res://assets/menu.png" id="1_art"]
 [ext_resource type="FontFile" path="res://assets/RuslanDisplay.ttf" id="2_font"]
 [ext_resource type="Script" path="res://ui/menu.gd" id="3_script"]
+[ext_resource type="PackedScene" path="res://scenes/audio_settings.tscn" id="4_settings"]
+[ext_resource type="Script" path="res://ui/settings_gear.gd" id="5_gear"]
+
+[sub_resource type="StyleBoxEmpty" id="Gear_empty"]
 
 [sub_resource type="StyleBoxFlat" id="Style_idle"]
 bg_color = Color(0.1568627, 0.1372549, 0.1921569, 1)
@@ -79,9 +83,9 @@ color = Color(0.5882353, 0.3882353, 0.2784314, 1)
 
 [node name="Subtitle" type="Label" parent="."]
 layout_mode = 0
-offset_top = 475.0
+offset_top = 482.0
 offset_right = 1152.0
-offset_bottom = 527.0
+offset_bottom = 538.0
 theme_override_colors/font_color = Color(1.0, 0.8235294, 0.5411765, 1)
 theme_override_colors/font_shadow_color = Color(0.0705882, 0.054902, 0.1098039, 1)
 theme_override_constants/shadow_offset_y = 2
@@ -95,10 +99,9 @@ clip_text = true
 [node name="Play" type="Button" parent="."]
 layout_mode = 0
 offset_left = 402.0
-offset_top = 548.0
+offset_top = 556.0
 offset_right = 750.0
-offset_bottom = 610.0
-focus_mode = 0
+offset_bottom = 618.0
 mouse_default_cursor_shape = 2
 theme_override_colors/font_color = Color(1.0, 0.9411765, 0.8470588, 1)
 theme_override_font_sizes/font_size = 18
@@ -107,11 +110,33 @@ theme_override_styles/hover = SubResource("Style_hover")
 theme_override_styles/pressed = SubResource("Style_hover")
 text = "Играть вдвоём"
 
+[node name="Settings" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -88.0
+offset_top = -88.0
+offset_right = -24.0
+offset_bottom = -24.0
+grow_horizontal = 0
+grow_vertical = 0
+tooltip_text = "Настройки"
+accessibility_name = "Настройки"
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("Gear_empty")
+theme_override_styles/hover = SubResource("Gear_empty")
+theme_override_styles/pressed = SubResource("Gear_empty")
+theme_override_styles/focus = SubResource("Gear_empty")
+script = ExtResource("5_gear")
+
 [node name="Controls" type="Label" parent="."]
 layout_mode = 0
 offset_top = 637.0
 offset_right = 1152.0
-offset_bottom = 669.0
+offset_bottom = 673.0
 theme_override_colors/font_color = Color(0.7098039, 0.7058824, 0.7843137, 1)
 theme_override_colors/font_shadow_color = Color(0.0705882, 0.054902, 0.1098039, 1)
 theme_override_constants/shadow_offset_y = 2
@@ -120,3 +145,7 @@ text = "Одна клавиатура     •     Пробел и клавиши
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
+
+[node name="AudioSettings" parent="." instance=ExtResource("4_settings")]
+visible = false
+layout_mode = 1

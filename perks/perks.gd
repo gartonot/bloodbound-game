@@ -17,6 +17,11 @@ const ALL = [
 ]
 
 
+## s.perks stores each player's latest prayer. Debuffs affect the other fighter.
+static func is_debuff(id: Variant) -> bool:
+	return id in ["heavyhand", "drunk", "bloodcurse"]
+
+
 static func find(id: Variant) -> Dictionary:
 	if id is String or id is StringName:
 		for perk in ALL:
@@ -53,17 +58,17 @@ static func attack_cost(s: Dictionary, i: int, attack: Dictionary) -> int:
 	var cost: int = attack.cost
 	if s.perks[i] == "thrifty":
 		cost = maxi(1, cost - 1)
-	if s.perks[i] == "heavyhand" and attack.type == "heavy":
+	if s.perks[1 - i] == "heavyhand" and attack.type == "heavy":
 		cost += 1
 	return cost
 
 
 static func blood_threshold(s: Dictionary, i: int) -> int:
-	return 2 if s.perks[i] == "bloodcurse" else 1
+	return 2 if s.perks[1 - i] == "bloodcurse" else 1
 
 
 static func speed_multiplier(s: Dictionary, i: int) -> float:
-	return 1.15 if s.perks[i] == "drunk" else 1.0
+	return 1.15 if s.perks[1 - i] == "drunk" else 1.0
 
 
 static func unblocked_damage(s: Dictionary, a: int, d: int, damage: int) -> int:

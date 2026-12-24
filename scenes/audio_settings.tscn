@@ -1,0 +1,106 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/audio_settings.gd" id="script"]
+[ext_resource type="PackedScene" path="res://scenes/audio_row.tscn" id="row"]
+[ext_resource type="FontFile" path="res://assets/RuslanDisplay.ttf" id="title"]
+
+[sub_resource type="StyleBoxFlat" id="frame"]
+bg_color = Color(0.096, 0.071, 0.129, 0.98)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.78, 0.54, 0.29, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_color = Color(0.023, 0.015, 0.051, 0.45)
+shadow_size = 24
+
+[sub_resource type="StyleBoxFlat" id="back"]
+bg_color = Color(0.193, 0.126, 0.165, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.76, 0.51, 0.28, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="back_hover"]
+bg_color = Color(0.286, 0.188, 0.227, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.82, 0.54, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="AudioSettings" type="ColorRect"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.04, 0.023, 0.082, 0.70)
+script = ExtResource("script")
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -272.0
+offset_top = -186.0
+offset_right = 272.0
+offset_bottom = 186.0
+theme_override_styles/panel = SubResource("frame")
+
+[node name="Title" type="Label" parent="Panel"]
+offset_top = 12.0
+offset_right = 544.0
+offset_bottom = 76.0
+theme_override_colors/font_color = Color(1, 0.82, 0.54, 1)
+theme_override_fonts/font = ExtResource("title")
+theme_override_font_sizes/font_size = 38
+text = "Настройки"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Divider" type="Line2D" parent="Panel"]
+points = PackedVector2Array(40, 78, 265, 78, 272, 73, 279, 78, 272, 83, 265, 78, 504, 78)
+default_color = Color(0.78, 0.54, 0.29, 1)
+width = 1.5
+antialiased = true
+
+[node name="Music" parent="Panel" instance=ExtResource("row")]
+offset_left = 40.0
+offset_top = 99.0
+offset_right = 504.0
+offset_bottom = 171.0
+
+[node name="Sfx" parent="Panel" instance=ExtResource("row")]
+offset_left = 40.0
+offset_top = 189.0
+offset_right = 504.0
+offset_bottom = 261.0
+channel = "sfx"
+
+[node name="Back" type="Button" parent="Panel"]
+offset_left = 154.0
+offset_top = 291.0
+offset_right = 390.0
+offset_bottom = 343.0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 0.90, 0.74, 1)
+theme_override_font_sizes/font_size = 19
+theme_override_styles/normal = SubResource("back")
+theme_override_styles/hover = SubResource("back_hover")
+theme_override_styles/pressed = SubResource("back_hover")
+text = "Назад"

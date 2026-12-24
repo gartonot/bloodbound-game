@@ -4,11 +4,13 @@ signal menu_requested
 
 const Battle = preload("res://core/battle.gd")
 const Hero = preload("res://heroes/hero.gd")
+const ATTACK_PITCH := {"light": 1.08, "medium": 1.0, "heavy": 0.90}
 
 @export var player_one: Hero = Battle.KNIGHT
 @export var player_two: Hero = Battle.KNIGHT
 
 @onready var trial = $Trial
+@onready var _audio = get_node("/root/GameAudio")
 @onready var _log_lines := [$BattleLog/Latest, $BattleLog/Previous, $BattleLog/Oldest]
 var game: Battle
 var s := {}
@@ -21,10 +23,11 @@ var _rest_alpha: Dictionary[Node, float] = {}
 
 func _ready() -> void:
 	$Victory/Rematch.pressed.connect(start)
-	$Prayer/Continue.pressed.connect(submit.bind({"id":"continue"}))
+	$Prayer/Panel/Continue.pressed.connect(submit.bind({"id":"continue"}))
 	trial.completed.connect(submit)
 	$LeftArsenal.chosen.connect(submit)
 	$RightArsenal.chosen.connect(submit)
+	$Arena.swing_started.connect(_play_swing)
 	$Arena.contact.connect(_show_impact)
 	$Arena.recovered.connect(_finish_strike)
 	$Arena.intro_progress.connect(_show_intro)
@@ -90,6 +93,12 @@ func submit(action: Dictionary) -> void:
 	var result = game.play(s, s.actor, action)
 	if result == null:
 		return
+	if action.id == "pray":
+		_audio.play_effect("blessing")
+	elif action.id == "defend":
+		_audio.play_effect("guard")
+	elif s.phase == "windup":
+		_audio.play_effect("windup", ATTACK_PITCH.get(s.attack.type, 1.0))
 	var reaction: bool = action.id == "qte"
 	if reaction:
 		trial.show_result(result.success, action.ms)
@@ -109,9 +118,16 @@ func submit(action: Dictionary) -> void:
 	else:
 		render()
 
+func _play_swing() -> void:
+	_audio.play_effect("swing", ATTACK_PITCH.get(_strike.type, 1.0))
+
 func _show_impact() -> void:
 	_feedback_left = 0.0
 	trial.hide()
+	var effect := "hit"
+	if _strike.dodge:
+		effect = "dodge" if _strike.damage == 0 else "block"
+	_audio.play_effect(effect, ATTACK_PITCH.get(_strike.type, 1.0))
 	_update_fighters()
 	_update_arsenals()
 	if _strike.dodge:
@@ -134,7 +150,7 @@ func _update_arsenals() -> void:
 	var choosing: bool = s.phase == "choose" and _strike.is_empty()
 	for i in 2:
 		var panel = $LeftArsenal if i == 0 else $RightArsenal
-		panel.visible = s.phase not in ["pray", "over"]
+		panel.visible = s.phase != "over"
 		if panel.visible:
 			panel.refresh(game.arsenal(s, i), game.weapon(i).attacks, choosing and s.actor == i+1)
 
@@ -146,12 +162,10 @@ func render() -> void:
 	$Victory.visible = s.phase == "over"
 	trial.visible = s.phase in ["windup","defend_windup","qte"]
 	match s.phase:
-		"choose":
+		"choose", "pray":
 			$Heading.text = "Ход игрока %d" % s.actor
-		"pray":
-			var p := game.perk(s.actor-1, s.perks[s.actor-1])
-			$Heading.text = "Игрок %d   •   %s" % [s.actor, p.name]
-			$Prayer/Description.text = p.desc
+			if s.phase == "pray":
+				$Prayer.present(s.actor, game.perk(s.actor-1, s.perks[s.actor-1]))
 		"over":
 			$Heading.text = "Победил игрок %d" % s.winner
 		_:

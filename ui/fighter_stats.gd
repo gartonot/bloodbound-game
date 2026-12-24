@@ -38,7 +38,7 @@ func _ready() -> void:
 
 func _layout() -> void:
 	$Title.position.x = 337 if right_side else 76
-	$Effects.position.x = 47 if right_side else 75
+	$Effects.layout_direction = Control.LAYOUT_DIRECTION_RTL if right_side else Control.LAYOUT_DIRECTION_LTR
 	queue_redraw()
 
 
@@ -61,17 +61,7 @@ func update_stats(game, s, i: int) -> void:
 	_hp = s.hp[i]
 	_energy = s.stamina[i]
 	set_process(_hp_time < HP_DURATION or not _falling.is_empty())
-	var effects := PackedStringArray()
-	var active_perk: Dictionary = game.perk(i, s.perks[i])
-	if not active_perk.is_empty():
-		effects.append(active_perk.name)
-	if s.stunned[i]:
-		effects.append("Оглушение")
-	if s.bloodMode[i]:
-		effects.append("Кровь")
-	if s.pendingDefense[i]:
-		effects.append("Защита")
-	$Effects.text = "  ·  ".join(effects)
+	$Effects.refresh(game, s, i)
 	queue_redraw()
 
 

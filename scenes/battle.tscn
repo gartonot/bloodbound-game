@@ -2,12 +2,14 @@
 
 [ext_resource type="PackedScene" path="res://scenes/arena_3d.tscn" id="arena"]
 [ext_resource type="PackedScene" path="res://scenes/arsenal.tscn" id="bar"]
+[ext_resource type="PackedScene" path="res://scenes/audio_settings.tscn" id="audio_settings"]
 [ext_resource type="Script" uid="uid://dsfe4ct8sq6ky" path="res://ui/battle.gd" id="controller"]
 [ext_resource type="FontFile" uid="uid://d1vkftdvrtjrt" path="res://assets/RuslanDisplay.ttf" id="font"]
 [ext_resource type="Script" uid="uid://ba8d04roqfls0" path="res://ui/pause.gd" id="pause"]
 [ext_resource type="Script" uid="uid://bv2soqn8tlgrg" path="res://ui/pause_button.gd" id="pause_button"]
 [ext_resource type="PackedScene" path="res://scenes/fighter_stats.tscn" id="stats"]
 [ext_resource type="PackedScene" path="res://scenes/trial.tscn" id="trial"]
+[ext_resource type="PackedScene" path="res://scenes/prayer.tscn" id="prayer"]
 
 [sub_resource type="StyleBoxFlat" id="disabled"]
 bg_color = Color(0.094, 0.09, 0.137, 0.84)
@@ -133,10 +135,6 @@ offset_left = 12.0
 offset_right = 536.0
 offset_bottom = 120.0
 
-[node name="Effects" parent="PlayerOne" index="3"]
-offset_left = 75.0
-offset_right = 451.0
-
 [node name="PlayerTwo" parent="." unique_id=1912025557 instance=ExtResource("stats")]
 layout_mode = 0
 offset_left = 616.0
@@ -146,10 +144,6 @@ right_side = true
 
 [node name="Title" parent="PlayerTwo" index="0"]
 text = "Игрок 2"
-
-[node name="Effects" parent="PlayerTwo" index="3"]
-offset_left = 47.0
-offset_right = 423.0
 
 [node name="PauseButton" type="Button" parent="." unique_id=1499583175]
 layout_mode = 0
@@ -262,35 +256,6 @@ offset_top = 237.0
 offset_right = 786.0
 offset_bottom = 443.0
 
-[node name="Prayer" type="Control" parent="." unique_id=406698553]
-visible = false
-anchors_preset = 0
-offset_top = 510.0
-offset_right = 1152.0
-offset_bottom = 606.0
-
-[node name="Description" type="Label" parent="Prayer" unique_id=1305638015]
-layout_mode = 0
-offset_left = 12.0
-offset_right = 1140.0
-offset_bottom = 34.0
-theme_override_colors/font_color = Color(1, 0.94118, 0.84706, 1)
-theme_override_font_sizes/font_size = 18
-text = "Все удары дешевле на 1⚡ (мин. 1)"
-horizontal_alignment = 1
-vertical_alignment = 1
-clip_text = true
-
-[node name="Continue" type="Button" parent="Prayer" unique_id=924681291]
-layout_mode = 0
-offset_left = 463.0
-offset_top = 41.0
-offset_right = 689.0
-offset_bottom = 91.0
-focus_mode = 0
-mouse_default_cursor_shape = 2
-text = "В бой"
-
 [node name="Victory" type="Control" parent="." unique_id=643862769]
 visible = false
 anchors_preset = 0
@@ -353,6 +318,10 @@ horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
 
+[node name="Prayer" parent="." instance=ExtResource("prayer")]
+visible = false
+layout_mode = 1
+
 [node name="Pause" type="ColorRect" parent="." unique_id=1496889033]
 process_mode = 3
 visible = false
@@ -367,9 +336,9 @@ script = ExtResource("pause")
 
 [node name="Label" type="Label" parent="Pause" unique_id=1396938700]
 layout_mode = 0
-offset_top = 221.0
+offset_top = 196.0
 offset_right = 1152.0
-offset_bottom = 288.0
+offset_bottom = 263.0
 theme_override_colors/font_color = Color(1, 0.82353, 0.54118, 1)
 theme_override_fonts/font = ExtResource("font")
 theme_override_font_sizes/font_size = 42
@@ -380,22 +349,36 @@ vertical_alignment = 1
 [node name="Resume" type="Button" parent="Pause" unique_id=282427373]
 layout_mode = 0
 offset_left = 456.0
-offset_top = 311.0
+offset_top = 286.0
 offset_right = 696.0
-offset_bottom = 365.0
+offset_bottom = 340.0
 focus_mode = 0
 mouse_default_cursor_shape = 2
 text = "Продолжить"
 
+[node name="Settings" type="Button" parent="Pause"]
+layout_mode = 0
+offset_left = 456.0
+offset_top = 356.0
+offset_right = 696.0
+offset_bottom = 410.0
+mouse_default_cursor_shape = 2
+text = "Настройки"
+
 [node name="BackToMenu" type="Button" parent="Pause" unique_id=1731944754]
 layout_mode = 0
 offset_left = 456.0
-offset_top = 381.0
+offset_top = 426.0
 offset_right = 696.0
-offset_bottom = 435.0
+offset_bottom = 480.0
 focus_mode = 0
 mouse_default_cursor_shape = 2
 text = "В меню"
+
+[node name="AudioSettings" parent="Pause" instance=ExtResource("audio_settings")]
+visible = false
+layout_mode = 1
+self_modulate = Color(1, 1, 1, 0)
 
 [editable path="Arena"]
 [editable path="PlayerOne"]

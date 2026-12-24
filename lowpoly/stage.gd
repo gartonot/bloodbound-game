@@ -1,6 +1,7 @@
 @tool
 extends Control
 
+signal swing_started
 signal contact
 signal recovered
 signal intro_progress(seconds: float)
@@ -19,6 +20,7 @@ const DURATION = {"heavy":1.10,"medium":.90,"light":.77}
 
 const ORIGINAL_WIDTH := 7.6
 const INTRO_TIME := 1.8
+const SWING_PHASE := 0.25
 const CONTACT_PHASE := 0.44
 const SHAKE_TIME := 0.19
 var _intro_elapsed := INTRO_TIME
@@ -105,6 +107,8 @@ func advance(dt: float) -> void:
 	var previous := _elapsed / _duration
 	_elapsed += dt
 	var p := minf(_elapsed/_duration,1)
+	if previous < SWING_PHASE and p >= SWING_PHASE:
+		swing_started.emit()
 	if previous < CONTACT_PHASE and p >= CONTACT_PHASE:
 		contact.emit()
 	bridge.animate(_clock)

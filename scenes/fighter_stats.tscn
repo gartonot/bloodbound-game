@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://ui/fighter_stats.gd" id="1_script"]
+[ext_resource type="Script" path="res://ui/status_row.gd" id="statuses"]
 [ext_resource type="FontFile" path="res://assets/RuslanDisplay.ttf" id="2_font"]
 
 [node name="FighterStats" type="Control"]
@@ -27,16 +28,12 @@ horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
 
-[node name="Effects" type="Label" parent="."]
+[node name="Effects" type="HBoxContainer" parent="."]
 layout_mode = 0
-offset_left = 75.0
-offset_top = 73.0
-offset_right = 477.0
-offset_bottom = 98.0
-theme_override_colors/font_color = Color(1, 0.865, 0.64, 1)
-theme_override_colors/font_outline_color = Color(0.06, 0.03, 0.1, 0.88)
-theme_override_constants/outline_size = 4
-theme_override_font_sizes/font_size = 16
-horizontal_alignment = 1
-vertical_alignment = 1
-clip_text = true
+offset_left = 83.0
+offset_top = 76.0
+offset_right = 441.0
+offset_bottom = 112.0
+mouse_filter = 2
+theme_override_constants/separation = 6
+script = ExtResource("statuses")

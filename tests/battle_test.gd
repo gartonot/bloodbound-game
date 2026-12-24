@@ -10,7 +10,7 @@ var current_test: String
 
 func _initialize() -> void:
 	var tests := [
-		invalid_input, damage_and_reaction, defense, prayer, heavy_cost,
+		invalid_input, damage_and_reaction, defense, prayer, prayer_targets, heavy_cost,
 		perk_effects, blood_cost, exhausted_defender, finisher, snapshots
 	]
 	var passed := 0
@@ -148,9 +148,38 @@ func prayer():
 	return true
 
 
+func prayer_targets():
+	var s = battle.create()
+	var left := battle.hero(0).perk_ids
+	var right := battle.hero(1).perk_ids
+	battle.hero(0).perk_ids = PackedStringArray(["heavyhand"])
+	battle.hero(1).perk_ids = PackedStringArray(["thrifty"])
+	act(s, "pray")
+	check(s.perks == ["heavyhand", null] and "на игрока 2" in s.log[-1], "Debuff source and target")
+	check(battle.arsenal(s, 0)[2].staminaPart == 6 and battle.arsenal(s, 1)[2].staminaPart == 7, "Debuff affects rival only")
+	act(s, "continue")
+	act(s, "pray")
+	var combined = battle.arsenal(s, 1)
+	check(combined[2].staminaPart == 6 and not combined[2].disabled and combined[0].staminaPart == 1, "Buff and debuff coexist")
+	act(s, "continue")
+	battle.hero(0).perk_ids = PackedStringArray(["void"])
+	act(s, "pray")
+	check(s.perks == ["void", "thrifty"] and battle.arsenal(s, 1)[2].staminaPart == 5, "Void removes previous curse only")
+	act(s, "continue")
+	battle.hero(1).perk_ids = PackedStringArray(["bloodcurse"])
+	act(s, "pray")
+	check(s.stamina == [3, 3] and "на игрока 1" in s.log[-1], "Reverse target")
+	s.stamina[0] = 1
+	act(s, "continue")
+	check(s.stamina[0] == 2 and s.bloodMode == [true, false], "Blood curse at two stamina")
+	battle.hero(0).perk_ids = left
+	battle.hero(1).perk_ids = right
+	return true
+
+
 func heavy_cost():
 	var s = battle.create()
-	s.perks[0] = "heavyhand"
+	s.perks[1] = "heavyhand"
 	s.stunned[0] = true
 	s.stamina[0] = 7
 	var heavy = battle.choices(s).filter(func(c): return c.id == "heavy")[0]
@@ -177,13 +206,16 @@ func perk_effects():
 	act(s, "block", {"pos": 0})
 	check(s.stamina == [7, 6] and not s.stunned[1], "Sadist and ironskin")
 	s = battle.create()
-	s.perks = ["drunk", "executioner"]
-	s.hp[0] = 40
+	s.perks[1] = "drunk"
+	check(is_equal_approx(battle.windup_speed(s), 0.04 * 1.15), "Drunk attack speed")
 	act(s, "defend")
+	check(is_equal_approx(battle.windup_speed(s), 0.04), "Caster unaffected by drunk")
 	attack(s)
 	check(is_equal_approx(s.defendSpeed, 0.038 * 1.15), "Drunk block speed")
 	act(s, "block", {"pos": 1})
-	attack(s)
+	s = battle.create()
+	s.perks[0] = "executioner"
+	s.hp[1] = 40
 	check(attack(s, "heavy").strike.damage == 38, "Executioner rounding")
 	return true
 
