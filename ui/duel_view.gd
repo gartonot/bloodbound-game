@@ -13,7 +13,7 @@ func _choose(button: Button) -> void:
 	if not button.disabled and button.is_visible_in_tree():
 		chosen.emit({"id":button.get_meta("action")})
 
-func refresh(options: Array, attacks: Dictionary, active: bool) -> void:
+func refresh(options: Array, attacks: Dictionary, active: bool, automatic := false) -> void:
 	modulate.a = 1.0 if active else .41
 	for button in slots + [$Defend, $Pray] + _extras:
 		button.hide()
@@ -35,7 +35,7 @@ func refresh(options: Array, attacks: Dictionary, active: bool) -> void:
 				price = "%d⚡ + %d HP" % [option.staminaPart, option.hpPart] if option.staminaPart else "%d HP" % option.hpPart
 			button.text = "%s\n%d урона\n%s" % [attack.name.capitalize(), attack.dmg, price]
 		button.set_meta("action", option.id)
-		button.disabled = not active or option.disabled
+		button.disabled = automatic or not active or option.disabled
 		button.mouse_filter = Control.MOUSE_FILTER_IGNORE if button.disabled else Control.MOUSE_FILTER_STOP
 		button.modulate.a = .5 if active and option.disabled else 1.0
 		button.show()

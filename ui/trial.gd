@@ -25,14 +25,14 @@ func _ready() -> void:
 	stop()
 
 
-func begin(state: Dictionary, speed: float) -> String:
-	var title := "Игрок %d   •   " % state.actor
+func begin(state: Dictionary, speed: float, automatic := false) -> String:
+	var title := "ИИ   •   " if automatic else "Игрок %d   •   " % state.actor
 	_qte.visible = state.phase == "qte"
 	_slider.visible = not _qte.visible
 	if _qte.visible:
 		_action = "qte"
 		_duration = state.qteDuration
-		title += "Нажми клавишу"
+		title += "Проверка реакции" if automatic else "Нажми клавишу"
 		_key.text = state.qteKey
 		_ring.reset()
 	else:
@@ -40,6 +40,7 @@ func begin(state: Dictionary, speed: float) -> String:
 		_action = "block" if defending else "windup"
 		_speed = speed
 		title += "Защита" if defending else "Замах"
+		$Slider/Prompt.text = "Ход ИИ" if automatic else "Нажми пробел в зелёной зоне"
 		_mid.visible = defending
 		if defending:
 			_segment(_mid, state.defendSegments.mid)
@@ -47,8 +48,26 @@ func begin(state: Dictionary, speed: float) -> String:
 		_move_cursor(0.0)
 	$Instruction.text = title
 	started = Time.get_ticks_msec()
-	set_process(true)
+	set_process(not automatic)
 	return title
+
+
+## Find the closest reachable tick on the first pass of the same slider.
+func aim_time(target: float) -> int:
+	var tick := roundi(target / _speed)
+	var end := ceili(1.0 / _speed)
+	if absf(1.0 - target) < absf(target - tick * _speed):
+		tick = end
+	return int(tick * STEP_MS)
+
+
+func sample_automatic(ms: int) -> float:
+	if _action == "qte":
+		_ring.remaining = 1.0 - float(ms) / _duration
+		return 0.0
+	var pos := _cursor(ms)
+	_move_cursor(pos)
+	return pos
 
 
 func show_result(success: bool, elapsed_ms: int) -> void:

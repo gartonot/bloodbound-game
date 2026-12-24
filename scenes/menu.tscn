@@ -5,6 +5,7 @@
 [ext_resource type="Script" path="res://ui/menu.gd" id="3_script"]
 [ext_resource type="PackedScene" path="res://scenes/audio_settings.tscn" id="4_settings"]
 [ext_resource type="Script" path="res://ui/settings_gear.gd" id="5_gear"]
+[ext_resource type="Script" path="res://ui/difficulty_button.gd" id="rank"]
 
 [sub_resource type="StyleBoxEmpty" id="Gear_empty"]
 
@@ -32,6 +33,14 @@ corner_radius_top_right = 5
 corner_radius_bottom_right = 5
 corner_radius_bottom_left = 5
 
+[sub_resource type="Theme" id="menu_theme"]
+Button/colors/font_color = Color(1, 0.9411765, 0.8470588, 1)
+Button/colors/font_hover_color = Color(1, 0.87, 0.63, 1)
+Button/font_sizes/font_size = 18
+Button/styles/normal = SubResource("Style_idle")
+Button/styles/hover = SubResource("Style_hover")
+Button/styles/pressed = SubResource("Style_hover")
+
 [node name="Menu" type="Control"]
 layout_mode = 3
 anchors_preset = 15
@@ -39,6 +48,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = SubResource("menu_theme")
 script = ExtResource("3_script")
 
 [node name="Backdrop" type="ColorRect" parent="."]
@@ -98,17 +108,21 @@ clip_text = true
 
 [node name="Play" type="Button" parent="."]
 layout_mode = 0
-offset_left = 402.0
+offset_left = 268.0
 offset_top = 556.0
-offset_right = 750.0
+offset_right = 566.0
 offset_bottom = 618.0
 mouse_default_cursor_shape = 2
-theme_override_colors/font_color = Color(1.0, 0.9411765, 0.8470588, 1)
-theme_override_font_sizes/font_size = 18
-theme_override_styles/normal = SubResource("Style_idle")
-theme_override_styles/hover = SubResource("Style_hover")
-theme_override_styles/pressed = SubResource("Style_hover")
 text = "Играть вдвоём"
+
+[node name="PlayBot" type="Button" parent="."]
+layout_mode = 0
+offset_left = 586.0
+offset_top = 556.0
+offset_right = 884.0
+offset_bottom = 618.0
+mouse_default_cursor_shape = 2
+text = "Играть против ИИ"
 
 [node name="Settings" type="Button" parent="."]
 layout_mode = 1
@@ -145,6 +159,61 @@ text = "Одна клавиатура     •     Пробел и клавиши
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
+
+[node name="Difficulty" type="Control" parent="."]
+visible = false
+layout_mode = 0
+offset_top = 454.0
+offset_right = 1152.0
+offset_bottom = 720.0
+
+[node name="Title" type="Label" parent="Difficulty"]
+offset_top = 16.0
+offset_right = 1152.0
+offset_bottom = 72.0
+theme_override_colors/font_color = Color(1, 0.8235294, 0.5411765, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 34
+text = "Выберите сложность"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Easy" type="Button" parent="Difficulty"]
+offset_left = 226
+offset_top = 84
+offset_right = 446
+offset_bottom = 168
+mouse_default_cursor_shape = 2
+text = "Лёгкая"
+script = ExtResource("rank")
+
+[node name="Medium" type="Button" parent="Difficulty"]
+offset_left = 466
+offset_top = 84
+offset_right = 686
+offset_bottom = 168
+mouse_default_cursor_shape = 2
+text = "Средняя"
+script = ExtResource("rank")
+rank = 2
+
+[node name="Hard" type="Button" parent="Difficulty"]
+offset_left = 706
+offset_top = 84
+offset_right = 926
+offset_bottom = 168
+mouse_default_cursor_shape = 2
+text = "Сложная"
+script = ExtResource("rank")
+rank = 3
+
+[node name="Back" type="Button" parent="Difficulty"]
+offset_left = 490
+offset_top = 193
+offset_right = 662
+offset_bottom = 239
+mouse_default_cursor_shape = 2
+text = "Назад"
 
 [node name="AudioSettings" parent="." instance=ExtResource("4_settings")]
 visible = false

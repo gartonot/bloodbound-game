@@ -265,12 +265,21 @@ offset_bottom = 592.0
 
 [node name="Rematch" type="Button" parent="Victory" unique_id=2143555459]
 layout_mode = 0
-offset_left = 456.0
-offset_right = 696.0
+offset_left = 326.0
+offset_right = 566.0
 offset_bottom = 62.0
 focus_mode = 0
 mouse_default_cursor_shape = 2
 text = "Реванш"
+
+[node name="BackToMenu" type="Button" parent="Victory"]
+layout_mode = 0
+offset_left = 586.0
+offset_right = 826.0
+offset_bottom = 62.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+text = "В меню"
 
 [node name="BattleLog" type="Control" parent="." unique_id=1530986067]
 anchors_preset = 0

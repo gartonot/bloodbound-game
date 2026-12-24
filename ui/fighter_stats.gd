@@ -138,11 +138,8 @@ func _bars(x: float) -> void:
 	draw_colored_polygon(bar, Color("30212a"))
 	draw_polyline(bar, Color("89614b"), 2, true)
 	if ratio > 0:
-		draw_set_transform(Vector2(x + 2, 24), 0, Vector2(ratio, 1))
-		draw_colored_polygon(_bevel(BAR_WIDTH - 4, 14), Color("c91522"))
-		draw_colored_polygon(PackedVector2Array([Vector2(1,7), Vector2(7,0),
-			Vector2(247,0), Vector2(253,7)]), Color("ff4035"))
-		draw_line(Vector2(7,1), Vector2(247,1), Color("ff8d69"), 1)
+		draw_set_transform(Vector2(x + 3, 31))
+		_draw_health_fill(ratio)
 	# Above 16 units the individual facets would be narrower than their bevels.
 	if _max_energy > 16:
 		draw_set_transform(Vector2(x + 3, 49))
@@ -166,6 +163,27 @@ func _bars(x: float) -> void:
 	draw_set_transform(Vector2.ZERO)
 	_amount(Vector2(x + BAR_WIDTH - 9, 37), "%d/%d" % [roundi(_shown_hp), _max_hp])
 	_amount(Vector2(x + BAR_WIDTH - 9, 61), "%d/%d" % [_energy, _max_energy])
+
+
+func _draw_health_fill(ratio: float) -> void:
+	# Clip the fixed bevel at the current HP instead of scaling its corners.
+	const WIDTH := BAR_WIDTH - 6.0
+	const HALF := 7.0
+	var end := WIDTH * ratio
+	var edge := PackedVector2Array([Vector2.ZERO])
+	if end > HALF:
+		edge.append(Vector2(HALF, -HALF))
+	if end > WIDTH - HALF:
+		edge.append(Vector2(WIDTH - HALF, -HALF))
+	edge.append(Vector2(end, -minf(HALF, minf(end, WIDTH - end))))
+	if end < WIDTH:
+		edge.append(Vector2(end, 0))
+	draw_colored_polygon(edge, Color("ff4035"))
+	for i in edge.size():
+		edge[i].y = -edge[i].y
+	draw_colored_polygon(edge, Color("c91522"))
+	if end > HALF:
+		draw_line(Vector2(HALF, -6), Vector2(minf(end, WIDTH - HALF), -6), Color("ff8d69"), 1)
 
 
 func _shatter(origin: Vector2, pip: PackedVector2Array, t: float) -> void:

@@ -4,6 +4,7 @@ signal menu_requested
 
 const Battle = preload("res://core/battle.gd")
 const Hero = preload("res://heroes/hero.gd")
+const BotTurn = preload("res://ai/bot_turn.gd")
 const ATTACK_PITCH := {"light": 1.08, "medium": 1.0, "heavy": 0.90}
 
 @export var player_one: Hero = Battle.KNIGHT
@@ -13,6 +14,8 @@ const ATTACK_PITCH := {"light": 1.08, "medium": 1.0, "heavy": 0.90}
 @onready var _audio = get_node("/root/GameAudio")
 @onready var _log_lines := [$BattleLog/Latest, $BattleLog/Previous, $BattleLog/Oldest]
 var game: Battle
+var bot_difficulty := -1
+var _bot: BotTurn
 var s := {}
 var _strike := {}
 var _before_block := 0.0
@@ -23,7 +26,8 @@ var _rest_alpha: Dictionary[Node, float] = {}
 
 func _ready() -> void:
 	$Victory/Rematch.pressed.connect(start)
-	$Prayer/Panel/Continue.pressed.connect(submit.bind({"id":"continue"}))
+	$Victory/BackToMenu.pressed.connect(_exit_battle)
+	$Prayer/Panel/Continue.pressed.connect(_close_prayer)
 	trial.completed.connect(submit)
 	$LeftArsenal.chosen.connect(submit)
 	$RightArsenal.chosen.connect(submit)
@@ -36,6 +40,11 @@ func _ready() -> void:
 	start()
 
 func start() -> void:
+	if bot_difficulty >= 0:
+		_bot = BotTurn.new(bot_difficulty)
+		$PlayerTwo/Title.text = "ИИ"
+		$PlayerTwo/Title.mouse_filter = Control.MOUSE_FILTER_STOP
+		$PlayerTwo/Title.tooltip_text = "Сложность — " + ["лёгкая", "средняя", "сложная"][bot_difficulty]
 	game = Battle.new(player_one, player_two)
 	s = game.create()
 	render()
@@ -74,10 +83,19 @@ func _exit_battle() -> void:
 		get_tree().change_scene_to_file("res://scenes/main.tscn")
 
 func _input(event: InputEvent) -> void:
-	if trial.visible:
+	if trial.visible and not _bot_acting():
 		trial.handle_input(event)
 
+func _bot_acting() -> bool:
+	return _bot != null and s.actor == 2 and s.phase != "over"
+
+func _close_prayer() -> void:
+	if s.phase == "pray":
+		_apply_action({"id":"continue"})
+
 func _process(delta: float) -> void:
+	if get_tree().paused or not is_visible_in_tree():
+		return
 	if _feedback_left > 0:
 		_feedback_left -= delta
 		if _feedback_left <= 0:
@@ -86,9 +104,18 @@ func _process(delta: float) -> void:
 		_before_block -= delta
 		if _before_block <= 0:
 			render()
+		return
+	if _bot_acting() and _strike.is_empty() and not _entering:
+		var action := _bot.advance(delta, trial)
+		if not action.is_empty():
+			_apply_action(action)
 
 func submit(action: Dictionary) -> void:
-	if _entering or not _strike.is_empty() or _before_block > 0:
+	if not _bot_acting():
+		_apply_action(action)
+
+func _apply_action(action: Dictionary) -> void:
+	if get_tree().paused or _entering or not _strike.is_empty() or _before_block > 0:
 		return
 	var result = game.play(s, s.actor, action)
 	if result == null:
@@ -108,7 +135,7 @@ func submit(action: Dictionary) -> void:
 			return
 	if result.has("strike"):
 		_strike = result.strike
-		$Heading.text = "Игрок %d   •   Атака" % result.strike.attacker
+		$Heading.text = "ИИ   •   Атака" if _bot and result.strike.attacker == 2 else "Игрок %d   •   Атака" % result.strike.attacker
 		if reaction:
 			_feedback_left = .16
 		else:
@@ -144,7 +171,10 @@ func _update_fighters() -> void:
 	$PlayerOne.update_stats(game, s, 0)
 	$PlayerTwo.update_stats(game, s, 1)
 	for i in _log_lines.size():
-		_log_lines[i].text = s.log[-1-i] if i < s.log.size() else ""
+		var line: String = s.log[-1-i] if i < s.log.size() else ""
+		if _bot:
+			line = line.replace("Игрок 2", "ИИ").replace("Игроку 2", "ИИ").replace("игрока 2", "ИИ").replace("Игрока 2", "ИИ")
+		_log_lines[i].text = line
 
 func _update_arsenals() -> void:
 	var choosing: bool = s.phase == "choose" and _strike.is_empty()
@@ -152,7 +182,7 @@ func _update_arsenals() -> void:
 		var panel = $LeftArsenal if i == 0 else $RightArsenal
 		panel.visible = s.phase != "over"
 		if panel.visible:
-			panel.refresh(game.arsenal(s, i), game.weapon(i).attacks, choosing and s.actor == i+1)
+			panel.refresh(game.arsenal(s, i), game.weapon(i).attacks, choosing and s.actor == i+1, _bot != null and i == 1)
 
 func render() -> void:
 	_update_fighters()
@@ -161,14 +191,16 @@ func render() -> void:
 	$Prayer.visible = s.phase == "pray"
 	$Victory.visible = s.phase == "over"
 	trial.visible = s.phase in ["windup","defend_windup","qte"]
+	$Heading.text = "Ход ИИ" if _bot_acting() else "Ход игрока %d" % s.actor
 	match s.phase:
-		"choose", "pray":
-			$Heading.text = "Ход игрока %d" % s.actor
-			if s.phase == "pray":
-				$Prayer.present(s.actor, game.perk(s.actor-1, s.perks[s.actor-1]))
+		"pray":
+			$Prayer.present(s.actor, game.perk(s.actor-1, s.perks[s.actor-1]), _bot != null)
 		"over":
-			$Heading.text = "Победил игрок %d" % s.winner
-		_:
+			$Heading.text = "Победил ИИ" if _bot and s.winner == 2 else "Победил игрок %d" % s.winner
+		"windup", "defend_windup", "qte":
 			var speed: float = game.windup_speed(s) if s.phase == "windup" else s.defendSpeed
-			$Heading.text = "Ход игрока %d" % s.actor
-			trial.begin(s, speed)
+			if _bot_acting() and s.phase != "defend_windup":
+				$Heading.text = "ИИ   •   %s" % s.attack.name
+			trial.begin(s, speed, _bot_acting())
+	if _bot_acting():
+		_bot.plan(game, s, trial)
