@@ -1,27 +1,28 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://b4x3wrnqnu3nh"]
 
-[ext_resource type="Script" path="res://ui/duel_view.gd" id="bar"]
-
-[ext_resource type="Script" path="res://ui/battle.gd" id="controller"]
-[ext_resource type="PackedScene" path="res://scenes/arena.tscn" id="arena"]
+[ext_resource type="PackedScene" path="res://scenes/arena_3d.tscn" id="arena"]
+[ext_resource type="PackedScene" path="res://scenes/arsenal.tscn" id="bar"]
+[ext_resource type="Script" uid="uid://dsfe4ct8sq6ky" path="res://ui/battle.gd" id="controller"]
+[ext_resource type="FontFile" uid="uid://d1vkftdvrtjrt" path="res://assets/RuslanDisplay.ttf" id="font"]
+[ext_resource type="Script" uid="uid://ba8d04roqfls0" path="res://ui/pause.gd" id="pause"]
+[ext_resource type="Script" uid="uid://bv2soqn8tlgrg" path="res://ui/pause_button.gd" id="pause_button"]
 [ext_resource type="PackedScene" path="res://scenes/fighter_stats.tscn" id="stats"]
 [ext_resource type="PackedScene" path="res://scenes/trial.tscn" id="trial"]
-[ext_resource type="FontFile" path="res://assets/RuslanDisplay.ttf" id="font"]
 
-[sub_resource type="StyleBoxFlat" id="idle"]
-bg_color = Color(0.157, 0.137, 0.192, 1)
+[sub_resource type="StyleBoxFlat" id="disabled"]
+bg_color = Color(0.094, 0.09, 0.137, 0.84)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
-border_color = Color(0.647, 0.475, 0.322, 1)
+border_color = Color(0.63, 0.46, 0.31, 1)
 corner_radius_top_left = 5
 corner_radius_top_right = 5
 corner_radius_bottom_right = 5
 corner_radius_bottom_left = 5
 
 [sub_resource type="StyleBoxFlat" id="hover"]
-bg_color = Color(0.286, 0.188, 0.227, 1)
+bg_color = Color(0.13, 0.082, 0.12, 1)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
@@ -32,13 +33,13 @@ corner_radius_top_right = 5
 corner_radius_bottom_right = 5
 corner_radius_bottom_left = 5
 
-[sub_resource type="StyleBoxFlat" id="disabled"]
-bg_color = Color(0.094, 0.09, 0.137, 1)
+[sub_resource type="StyleBoxFlat" id="idle"]
+bg_color = Color(0.064, 0.049, 0.098, 0.84)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
-border_color = Color(0.208, 0.196, 0.255, 1)
+border_color = Color(0.77, 0.53, 0.26, 1)
 corner_radius_top_left = 5
 corner_radius_top_right = 5
 corner_radius_bottom_right = 5
@@ -46,15 +47,29 @@ corner_radius_bottom_left = 5
 
 [sub_resource type="Theme" id="battle_theme"]
 Button/colors/font_color = Color(1, 0.94118, 0.84706, 1)
+Button/colors/font_disabled_color = Color(1, 0.94118, 0.84706, 1)
+Button/colors/icon_disabled_color = Color(1, 1, 1, 1)
 Button/font_sizes/font_size = 18
-Button/styles/normal = SubResource("idle")
-Button/styles/hover = SubResource("hover")
-Button/styles/pressed = SubResource("hover")
 Button/styles/disabled = SubResource("disabled")
+Button/styles/hover = SubResource("hover")
+Button/styles/normal = SubResource("idle")
+Button/styles/pressed = SubResource("hover")
 Label/colors/font_shadow_color = Color(0.07, 0.055, 0.11, 1)
 Label/constants/shadow_offset_y = 2
 
-[node name="Battle" type="Control"]
+[sub_resource type="Gradient" id="shade"]
+offsets = PackedFloat32Array(0, 0.13, 0.35, 0.6, 1)
+colors = PackedColorArray(0.1, 0.04, 0.12, 0, 0.1, 0.04, 0.12, 0.27, 0.075, 0.038, 0.1, 0.72, 0.065, 0.031, 0.09, 0.82, 0.05, 0.025, 0.08, 0.92)
+
+[sub_resource type="GradientTexture2D" id="falloff"]
+gradient = SubResource("shade")
+width = 4
+height = 340
+fill_to = Vector2(0, 1)
+
+[sub_resource type="StyleBoxEmpty" id="empty"]
+
+[node name="Battle" type="Control" unique_id=526522253]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -64,152 +79,199 @@ grow_vertical = 2
 theme = SubResource("battle_theme")
 script = ExtResource("controller")
 
-[node name="Backdrop" type="ColorRect" parent="."]
+[node name="Backdrop" type="ColorRect" parent="." unique_id=477654228]
 layout_mode = 0
-offset_left = 0.0
-offset_top = 0.0
 offset_right = 1152.0
 offset_bottom = 720.0
 mouse_filter = 2
-color = Color(0.05, 0.06, 0.09, 1)
+color = Color(0.066, 0.049, 0.092, 1)
 metadata/_edit_lock_ = true
 
-[node name="Arena" parent="." instance=ExtResource("arena")]
+[node name="Arena" parent="." unique_id=1513524030 instance=ExtResource("arena")]
+anchors_preset = 0
+offset_bottom = 720.0
+
+[node name="Sunset" parent="Arena" index="0"]
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="View" parent="Arena" index="1"]
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="World" parent="Arena/View" index="0"]
+handle_input_locally = false
+
+[node name="BlueKnight" parent="Arena/View/World/Stage" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.55, 0, 0)
+
+[node name="RedKnight" parent="Arena/View/World/Stage" index="1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.55, 0, 0)
+
+[node name="Camera" parent="Arena/View/World/Stage" index="2"]
+transform = Transform3D(1, 0, 0, 0, 0.9876883, 0.15643482, 0, -0.15643482, 0.9876883, 0, 2.47, 8)
+size = 8.444445
+
+[node name="Sun" parent="Arena/View/World/Stage" index="3"]
+transform = Transform3D(-0.88625836, -0.26913035, 0.37698135, 0, 0.8138785, 0.58103514, -0.46319118, 0.51494724, -0.7213066, 0, 0, 0)
+
+[node name="Key" parent="Arena/View/World/Stage" index="4"]
+transform = Transform3D(0.90044713, 0.33245674, -0.28047732, 0, 0.64482653, 0.76432896, 0.43496552, -0.6882378, 0.5806322, 0, 0, 0)
+
+[node name="Shade" type="TextureRect" parent="." unique_id=796459671]
 layout_mode = 0
-offset_left = 0.0
-offset_top = 0.0
+offset_top = 380.0
 offset_right = 1152.0
-offset_bottom = 453.0
+offset_bottom = 720.0
+mouse_filter = 2
+texture = SubResource("falloff")
+expand_mode = 1
 
-[node name="PlayerOne" parent="." instance=ExtResource("stats")]
+[node name="PlayerOne" parent="." unique_id=1899544237 instance=ExtResource("stats")]
 layout_mode = 0
-offset_left = 46.0
-offset_top = 14.0
-offset_right = 358.0
-offset_bottom = 150.0
+offset_left = 12.0
+offset_right = 536.0
+offset_bottom = 120.0
 
-[node name="PlayerTwo" parent="." instance=ExtResource("stats")]
+[node name="Effects" parent="PlayerOne" index="3"]
+offset_left = 75.0
+offset_right = 451.0
+
+[node name="PlayerTwo" parent="." unique_id=1912025557 instance=ExtResource("stats")]
 layout_mode = 0
-offset_left = 794.0
-offset_top = 14.0
-offset_right = 1106.0
-offset_bottom = 150.0
+offset_left = 616.0
+offset_right = 1140.0
+offset_bottom = 120.0
+right_side = true
 
 [node name="Title" parent="PlayerTwo" index="0"]
 text = "Игрок 2"
-theme_override_colors/font_color = Color(1, 0.529412, 0.494118, 1)
 
-[node name="BackToMenu" type="Button" parent="."]
+[node name="Effects" parent="PlayerTwo" index="3"]
+offset_left = 47.0
+offset_right = 423.0
+
+[node name="PauseButton" type="Button" parent="." unique_id=1499583175]
 layout_mode = 0
-offset_left = 515.0
-offset_top = 24.0
-offset_right = 637.0
-offset_bottom = 62.0
+offset_left = 548.0
+offset_top = 14.0
+offset_right = 604.0
+offset_bottom = 70.0
+tooltip_text = "Пауза (Esc)"
 focus_mode = 0
 mouse_default_cursor_shape = 2
-text = "В меню"
+theme_override_styles/normal = SubResource("empty")
+theme_override_styles/pressed = SubResource("empty")
+theme_override_styles/hover = SubResource("empty")
+script = ExtResource("pause_button")
 
-[node name="Divider" type="ColorRect" parent="."]
-layout_mode = 0
-offset_left = 0.0
-offset_top = 452.0
-offset_right = 1152.0
-offset_bottom = 454.0
-color = Color(0.59, 0.39, 0.28, 1)
-
-[node name="Heading" type="Label" parent="."]
+[node name="Heading" type="Label" parent="." unique_id=23061881]
 layout_mode = 0
 offset_left = 12.0
-offset_top = 461.0
+offset_top = 450.0
 offset_right = 1140.0
-offset_bottom = 509.0
+offset_bottom = 495.0
 theme_override_colors/font_color = Color(1, 0.82353, 0.54118, 1)
 theme_override_fonts/font = ExtResource("font")
-theme_override_font_sizes/font_size = 32
+theme_override_font_sizes/font_size = 28
 text = "Ход игрока 1"
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
 
-[node name="Actions" type="Control" parent="."]
-script = ExtResource("bar")
-layout_mode = 0
-offset_left = 40.0
-offset_top = 520.0
-offset_right = 1112.0
-offset_bottom = 600.0
-mouse_filter = 2
+[node name="LeftArsenal" parent="." unique_id=28353584 instance=ExtResource("bar")]
+anchors_preset = 0
+offset_left = 12.0
+offset_top = 497.0
+offset_right = 496.0
+offset_bottom = 635.0
 
-[node name="Light" type="Button" parent="Actions"]
-layout_mode = 0
+[node name="Light" parent="LeftArsenal" index="0"]
 offset_left = 0.0
 offset_top = 0.0
-offset_right = 208.0
-offset_bottom = 80.0
-focus_mode = 0
-mouse_default_cursor_shape = 2
-text = "Ударить  ·  14 урона\n2 эн."
+offset_right = 92.0
+offset_bottom = 138.0
 
-[node name="Medium" type="Button" parent="Actions"]
-layout_mode = 0
-offset_left = 216.0
+[node name="Medium" parent="LeftArsenal" index="1"]
+offset_left = 98.0
 offset_top = 0.0
-offset_right = 424.0
-offset_bottom = 80.0
-focus_mode = 0
-mouse_default_cursor_shape = 2
-text = "Проткнуть  ·  22 урона\n4 эн."
+offset_right = 190.0
+offset_bottom = 138.0
 
-[node name="Heavy" type="Button" parent="Actions"]
-layout_mode = 0
-offset_left = 432.0
+[node name="Heavy" parent="LeftArsenal" index="2"]
+offset_left = 196.0
 offset_top = 0.0
-offset_right = 640.0
-offset_bottom = 80.0
-focus_mode = 0
-mouse_default_cursor_shape = 2
-text = "Разрубить  ·  30 урона\n6 эн."
+offset_right = 288.0
+offset_bottom = 138.0
 
-[node name="Defend" type="Button" parent="Actions"]
-layout_mode = 0
-offset_left = 648.0
+[node name="Defend" parent="LeftArsenal" index="3"]
+offset_left = 294.0
 offset_top = 0.0
-offset_right = 856.0
-offset_bottom = 80.0
-focus_mode = 0
-mouse_default_cursor_shape = 2
-text = "Защищаться\nПропуск хода"
+offset_right = 386.0
+offset_bottom = 138.0
 
-[node name="Pray" type="Button" parent="Actions"]
-layout_mode = 0
-offset_left = 864.0
+[node name="Pray" parent="LeftArsenal" index="4"]
+offset_left = 392.0
 offset_top = 0.0
-offset_right = 1072.0
-offset_bottom = 80.0
-focus_mode = 0
-mouse_default_cursor_shape = 2
-text = "Молить богов\n4 энергии"
+offset_right = 484.0
+offset_bottom = 138.0
 
-[node name="Trial" parent="." instance=ExtResource("trial")]
-layout_mode = 0
+[node name="RightArsenal" parent="." unique_id=958804266 instance=ExtResource("bar")]
+modulate = Color(1, 1, 1, 0.4)
+anchors_preset = 0
+offset_left = 656.0
+offset_top = 497.0
+offset_right = 1140.0
+offset_bottom = 635.0
+
+[node name="Light" parent="RightArsenal" index="0"]
 offset_left = 0.0
-offset_top = 507.0
-offset_right = 1152.0
-offset_bottom = 603.0
+offset_top = 0.0
+offset_right = 92.0
+offset_bottom = 138.0
+
+[node name="Medium" parent="RightArsenal" index="1"]
+offset_left = 98.0
+offset_top = 0.0
+offset_right = 190.0
+offset_bottom = 138.0
+
+[node name="Heavy" parent="RightArsenal" index="2"]
+offset_left = 196.0
+offset_top = 0.0
+offset_right = 288.0
+offset_bottom = 138.0
+
+[node name="Defend" parent="RightArsenal" index="3"]
+offset_left = 294.0
+offset_top = 0.0
+offset_right = 386.0
+offset_bottom = 138.0
+
+[node name="Pray" parent="RightArsenal" index="4"]
+offset_left = 392.0
+offset_top = 0.0
+offset_right = 484.0
+offset_bottom = 138.0
+
+[node name="Trial" parent="." unique_id=1151567379 instance=ExtResource("trial")]
 visible = false
-
-[node name="Prayer" type="Control" parent="."]
 layout_mode = 0
-offset_left = 0.0
+offset_left = 366.0
+offset_top = 237.0
+offset_right = 786.0
+offset_bottom = 443.0
+
+[node name="Prayer" type="Control" parent="." unique_id=406698553]
+visible = false
+anchors_preset = 0
 offset_top = 510.0
 offset_right = 1152.0
 offset_bottom = 606.0
-visible = false
 
-[node name="Description" type="Label" parent="Prayer"]
+[node name="Description" type="Label" parent="Prayer" unique_id=1305638015]
 layout_mode = 0
 offset_left = 12.0
-offset_top = 0.0
 offset_right = 1140.0
 offset_bottom = 34.0
 theme_override_colors/font_color = Color(1, 0.94118, 0.84706, 1)
@@ -219,7 +281,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
 
-[node name="Continue" type="Button" parent="Prayer"]
+[node name="Continue" type="Button" parent="Prayer" unique_id=924681291]
 layout_mode = 0
 offset_left = 463.0
 offset_top = 41.0
@@ -229,80 +291,115 @@ focus_mode = 0
 mouse_default_cursor_shape = 2
 text = "В бой"
 
-[node name="Victory" type="Control" parent="."]
-layout_mode = 0
-offset_left = 0.0
+[node name="Victory" type="Control" parent="." unique_id=643862769]
+visible = false
+anchors_preset = 0
 offset_top = 530.0
 offset_right = 1152.0
 offset_bottom = 592.0
-visible = false
 
-[node name="Rematch" type="Button" parent="Victory"]
+[node name="Rematch" type="Button" parent="Victory" unique_id=2143555459]
 layout_mode = 0
 offset_left = 456.0
-offset_top = 0.0
 offset_right = 696.0
 offset_bottom = 62.0
 focus_mode = 0
 mouse_default_cursor_shape = 2
 text = "Реванш"
 
-[node name="BattleLog" type="Control" parent="."]
-layout_mode = 0
-offset_left = 0.0
-offset_top = 620.0
+[node name="BattleLog" type="Control" parent="." unique_id=1530986067]
+anchors_preset = 0
+offset_top = 643.0
 offset_right = 1152.0
 offset_bottom = 720.0
 mouse_filter = 2
 
-[node name="Line" type="ColorRect" parent="BattleLog"]
-layout_mode = 0
-offset_left = 94.0
-offset_top = 0.0
-offset_right = 1058.0
-offset_bottom = 1.0
-color = Color(0.224, 0.2, 0.259, 1)
-
-[node name="Latest" type="Label" parent="BattleLog"]
+[node name="Latest" type="Label" parent="BattleLog" unique_id=2026060205]
 layout_mode = 0
 offset_left = 12.0
-offset_top = 8.0
+offset_top = 3.0
 offset_right = 1140.0
-offset_bottom = 33.0
+offset_bottom = 26.0
 theme_override_colors/font_color = Color(1, 0.94118, 0.84706, 1)
-theme_override_font_sizes/font_size = 15
+theme_override_font_sizes/font_size = 14
 text = "Игрок 1 наносит 14 урона Игроку 2"
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
 
-[node name="Previous" type="Label" parent="BattleLog"]
+[node name="Previous" type="Label" parent="BattleLog" unique_id=12023384]
 layout_mode = 0
 offset_left = 12.0
-offset_top = 34.0
+offset_top = 26.0
 offset_right = 1140.0
-offset_bottom = 59.0
+offset_bottom = 49.0
 theme_override_colors/font_color = Color(0.71, 0.706, 0.784, 1)
-theme_override_font_sizes/font_size = 15
+theme_override_font_sizes/font_size = 14
 text = "Игрок 1 тратит 2 энергии на удар"
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
 
-[node name="Oldest" type="Label" parent="BattleLog"]
+[node name="Oldest" type="Label" parent="BattleLog" unique_id=780636695]
 layout_mode = 0
 offset_left = 12.0
-offset_top = 60.0
+offset_top = 49.0
 offset_right = 1140.0
-offset_bottom = 85.0
+offset_bottom = 72.0
 theme_override_colors/font_color = Color(0.71, 0.706, 0.784, 1)
-theme_override_font_sizes/font_size = 15
+theme_override_font_sizes/font_size = 14
 text = "Замах выполнен"
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
 
+[node name="Pause" type="ColorRect" parent="." unique_id=1496889033]
+process_mode = 3
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.045, 0.022, 0.07, 0.78)
+script = ExtResource("pause")
+
+[node name="Label" type="Label" parent="Pause" unique_id=1396938700]
+layout_mode = 0
+offset_top = 221.0
+offset_right = 1152.0
+offset_bottom = 288.0
+theme_override_colors/font_color = Color(1, 0.82353, 0.54118, 1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 42
+text = "Пауза"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Resume" type="Button" parent="Pause" unique_id=282427373]
+layout_mode = 0
+offset_left = 456.0
+offset_top = 311.0
+offset_right = 696.0
+offset_bottom = 365.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+text = "Продолжить"
+
+[node name="BackToMenu" type="Button" parent="Pause" unique_id=1731944754]
+layout_mode = 0
+offset_left = 456.0
+offset_top = 381.0
+offset_right = 696.0
+offset_bottom = 435.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+text = "В меню"
+
 [editable path="Arena"]
 [editable path="PlayerOne"]
 [editable path="PlayerTwo"]
+[editable path="LeftArsenal"]
+[editable path="RightArsenal"]
 [editable path="Trial"]

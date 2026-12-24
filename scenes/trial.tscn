@@ -1,14 +1,48 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://ui/qte_ring.gd" id="ring"]
+
 [ext_resource type="Script" path="res://ui/trial.gd" id="1_trial"]
+
+[sub_resource type="StyleBoxFlat" id="glass"]
+bg_color = Color(0.045, 0.03, 0.085, 0.79)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.76, 0.45, 0.74)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_left = 18
+corner_radius_bottom_right = 18
+shadow_size = 6
+shadow_color = Color(0, 0, 0, 0.25)
 
 [node name="Trial" type="Control"]
 layout_mode = 3
 anchors_preset = 0
-offset_right = 1152.0
-offset_bottom = 96.0
+offset_right = 420.0
+offset_bottom = 206.0
 mouse_filter = 2
 script = ExtResource("1_trial")
+
+[node name="Glass" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("glass")
+
+[node name="Instruction" type="Label" parent="."]
+layout_mode = 0
+offset_right = 420.0
+offset_bottom = 46.0
+theme_override_colors/font_color = Color(1, 0.84, 0.56, 1)
+theme_override_font_sizes/font_size = 21
+text = "Игрок 1   •   Замах"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Slider" type="Control" parent="."]
 layout_mode = 1
@@ -21,10 +55,10 @@ mouse_filter = 2
 
 [node name="Track" type="ColorRect" parent="Slider"]
 layout_mode = 0
-offset_left = 216.0
-offset_top = 25.0
-offset_right = 936.0
-offset_bottom = 49.0
+offset_left = 24.0
+offset_top = 90.0
+offset_right = 396.0
+offset_bottom = 114.0
 mouse_filter = 2
 color = Color(0.619608, 0.207843, 0.262745, 1)
 
@@ -56,9 +90,9 @@ mouse_filter = 2
 
 [node name="Prompt" type="Label" parent="Slider"]
 layout_mode = 0
-offset_top = 61.0
-offset_right = 1152.0
-offset_bottom = 95.0
+offset_top = 139.0
+offset_right = 420.0
+offset_bottom = 173.0
 mouse_filter = 2
 theme_override_colors/font_color = Color(1, 0.9411765, 0.8470588, 1)
 theme_override_colors/font_shadow_color = Color(0.0705882, 0.054902, 0.1098039, 1)
@@ -69,8 +103,24 @@ horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
 
-[node name="QTE" type="Control" parent="."]
+[node name="QTE" type="CenterContainer" parent="."]
 visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 46.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Timer" type="Control" parent="QTE"]
+custom_minimum_size = Vector2(152, 152)
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("ring")
+
+[node name="Key" type="Label" parent="QTE/Timer"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -78,33 +128,9 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-
-[node name="Key" type="Label" parent="QTE"]
-layout_mode = 0
-offset_right = 1152.0
-offset_bottom = 78.0
-mouse_filter = 2
-theme_override_colors/font_color = Color(1, 0.8235294, 0.5411765, 1)
-theme_override_colors/font_shadow_color = Color(0.0705882, 0.054902, 0.1098039, 1)
-theme_override_constants/shadow_offset_y = 2
-theme_override_font_sizes/font_size = 52
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 78
 text = "A"
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
-
-[node name="Timer" type="Control" parent="QTE"]
-layout_mode = 0
-offset_left = 336.0
-offset_top = 85.0
-offset_right = 816.0
-offset_bottom = 90.0
-mouse_filter = 2
-
-[node name="Remaining" type="ColorRect" parent="QTE/Timer"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-mouse_filter = 2
-color = Color(0.513725, 0.792157, 1, 1)

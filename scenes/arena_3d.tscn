@@ -1,0 +1,81 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://lowpoly/stage.gd" id="stage"]
+[ext_resource type="Texture2D" path="res://assets/sunset.png" id="sky"]
+
+[ext_resource type="Shader" path="res://lowpoly/sunset.gdshader" id="haze"]
+
+[sub_resource type="ShaderMaterial" id="dusk"]
+shader = ExtResource("haze")
+shader_parameter/strength = 0.72
+
+[sub_resource type="Environment" id="env"]
+background_mode = 1
+background_color = Color(0,0,0,0)
+ambient_light_source = 2
+ambient_light_color = Color(0.88,0.85,1,1)
+ambient_light_energy = 0.62
+
+[node name="Arena" type="Control"]
+offset_right = 1152.0
+offset_bottom = 720.0
+mouse_filter = 2
+script = ExtResource("stage")
+
+[node name="Sunset" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 453.0
+mouse_filter = 2
+material = SubResource("dusk")
+texture = ExtResource("sky")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="View" type="SubViewportContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+stretch = true
+
+[node name="World" type="SubViewport" parent="View"]
+own_world_3d = true
+transparent_bg = true
+msaa_3d = 2
+size = Vector2i(1152,720)
+render_target_update_mode = 4
+
+[node name="Stage" type="Node3D" parent="View/World"]
+
+[node name="BlueKnight" type="Marker3D" parent="View/World/Stage"]
+position = Vector3(-1.55, 0, 0)
+
+[node name="RedKnight" type="Marker3D" parent="View/World/Stage"]
+position = Vector3(1.55, 0, 0)
+
+[node name="Camera" type="Camera3D" parent="View/World/Stage"]
+position = Vector3(0, 2.47, 8)
+rotation = Vector3(-0.15708,0,0)
+projection = 1
+keep_aspect = 0
+size = 7.6
+v_offset = -0.88
+current = true
+environment = SubResource("env")
+
+[node name="Sun" type="DirectionalLight3D" parent="View/World/Stage"]
+rotation = Vector3(-0.62, 2.66, 0)
+light_color = Color(1, 0.61, 0.28, 1)
+light_energy = 1.85
+shadow_enabled = true
+shadow_bias = 0.025
+shadow_normal_bias = 0.25
+directional_shadow_mode = 0
+directional_shadow_max_distance = 15.0
+
+[node name="Key" type="DirectionalLight3D" parent="View/World/Stage"]
+rotation = Vector3(-0.87,-0.45,0)
+light_color = Color(1,0.91,0.83,1)
+light_energy = 1.14

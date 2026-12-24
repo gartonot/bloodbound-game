@@ -1,0 +1,125 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/duel_view.gd" id="bar"]
+[ext_resource type="Texture2D" path="res://assets/techniques.png" id="cards"]
+[ext_resource type="Shader" path="res://ui/card_icon.gdshader" id="key"]
+
+[sub_resource type="ShaderMaterial" id="transparent_icon"]
+shader = ExtResource("key")
+shader_parameter/atlas = ExtResource("cards")
+
+[sub_resource type="AtlasTexture" id="icon0"]
+atlas = ExtResource("cards")
+region = Rect2(4, 134, 436, 440)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="icon1"]
+atlas = ExtResource("cards")
+region = Rect2(445, 139, 384, 379)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="icon2"]
+atlas = ExtResource("cards")
+region = Rect2(850, 101, 466, 466)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="icon3"]
+atlas = ExtResource("cards")
+region = Rect2(1313, 130, 454, 454)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="icon4"]
+atlas = ExtResource("cards")
+region = Rect2(1750, 110, 420, 450)
+filter_clip = true
+
+[node name="Arsenal" type="Control"]
+offset_right = 484.0
+offset_bottom = 138.0
+mouse_filter = 2
+script = ExtResource("bar")
+
+[node name="Light" type="Button" parent="."]
+material = SubResource("transparent_icon")
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 92
+offset_bottom = 138
+focus_mode = 0
+mouse_default_cursor_shape = 2
+text = "Ударить\n14 урона\n2 эн."
+icon = SubResource("icon0")
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+theme_override_constants/icon_max_width = 66
+theme_override_font_sizes/font_size = 13
+
+[node name="Medium" type="Button" parent="."]
+material = SubResource("transparent_icon")
+layout_mode = 0
+offset_left = 98
+offset_top = 0
+offset_right = 190
+offset_bottom = 138
+focus_mode = 0
+mouse_default_cursor_shape = 2
+text = "Проткнуть\n22 урона\n4 эн."
+icon = SubResource("icon1")
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+theme_override_constants/icon_max_width = 66
+theme_override_font_sizes/font_size = 13
+
+[node name="Heavy" type="Button" parent="."]
+material = SubResource("transparent_icon")
+layout_mode = 0
+offset_left = 196
+offset_top = 0
+offset_right = 288
+offset_bottom = 138
+focus_mode = 0
+mouse_default_cursor_shape = 2
+text = "Разрубить\n30 урона\n6 эн."
+icon = SubResource("icon2")
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+theme_override_constants/icon_max_width = 66
+theme_override_font_sizes/font_size = 13
+
+[node name="Defend" type="Button" parent="."]
+material = SubResource("transparent_icon")
+layout_mode = 0
+offset_left = 294
+offset_top = 0
+offset_right = 386
+offset_bottom = 138
+focus_mode = 0
+mouse_default_cursor_shape = 2
+text = "Защита\nПропуск\nхода"
+icon = SubResource("icon3")
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+theme_override_constants/icon_max_width = 66
+theme_override_font_sizes/font_size = 13
+
+[node name="Pray" type="Button" parent="."]
+material = SubResource("transparent_icon")
+layout_mode = 0
+offset_left = 392
+offset_top = 0
+offset_right = 484
+offset_bottom = 138
+focus_mode = 0
+mouse_default_cursor_shape = 2
+text = "Молитва\nПерк\n4 эн."
+icon = SubResource("icon4")
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+theme_override_constants/icon_max_width = 66
+theme_override_font_sizes/font_size = 13

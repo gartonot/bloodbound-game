@@ -44,20 +44,27 @@ func create() -> Dictionary:
 	}
 
 func choices(s: Dictionary) -> Array:
-	var options := []
 	if s.phase != "choose":
-		return options
+		return []
 	var i := int(s.turn) - 1
+	var options := arsenal(s, i)
+	if s.pendingDefense[1 - i]:
+		return options.filter(func(c): return c.id in weapon(i).attacks)
+	return options
+
+## Preview either fighter's own costs without changing the current turn.
+func arsenal(s: Dictionary, i: int) -> Array:
+	var options := []
 	for attack in weapon(i).attacks.values():
 		var option := Energy.price(s, i, Energy.attack_cost(s, i, attack))
 		option.id = attack.type
 		option.disabled = s.hp[i] <= option.hpPart or s.stamina[i] < option.staminaPart
 		options.append(option)
-	if not s.pendingDefense[1 - i]:
-		options.append({"id": "defend", "disabled": s.defendCooldown[i], "staminaPart": 0, "hpPart": 0})
-		if not Perks.pool(hero(i).perk_ids).is_empty():
-			options.append({"id": "pray", "disabled": s.stamina[i] < Pray.COST,
-				"staminaPart": Pray.COST, "hpPart": 0})
+	var forced: bool = s.pendingDefense[1 - i]
+	options.append({"id": "defend", "disabled": forced or s.defendCooldown[i], "staminaPart": 0, "hpPart": 0})
+	if not Perks.pool(hero(i).perk_ids).is_empty():
+		options.append({"id": "pray", "disabled": forced or s.stamina[i] < Pray.COST,
+			"staminaPart": Pray.COST, "hpPart": 0})
 	return options
 
 func _next_turn(s: Dictionary, blocked := false) -> void:

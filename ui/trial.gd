@@ -6,17 +6,14 @@ signal completed(action: Dictionary)
 const KEYS = {KEY_A: "A", KEY_S: "S", KEY_D: "D", KEY_F: "F"}
 const STEP_MS := 20.0
 
-@export var player_one_color := Color("83caff")
-@export var player_two_color := Color("ff877e")
-
 @onready var _slider: Control = $Slider
 @onready var _track: ColorRect = $Slider/Track
 @onready var _mid: ColorRect = $Slider/Track/Mid
 @onready var _good: ColorRect = $Slider/Track/Good
 @onready var _marker: ColorRect = $Slider/Track/Cursor
 @onready var _qte: Control = $QTE
-@onready var _key: Label = $QTE/Key
-@onready var _remaining: ColorRect = $QTE/Timer/Remaining
+@onready var _key: Label = $QTE/Timer/Key
+@onready var _ring = $QTE/Timer
 
 var started := 0
 var _action: String
@@ -37,8 +34,7 @@ func begin(state: Dictionary, speed: float) -> String:
 		_duration = state.qteDuration
 		title += "Нажми клавишу"
 		_key.text = state.qteKey
-		_remaining.color = player_one_color if state.actor == 1 else player_two_color
-		_remaining.set_anchor(SIDE_RIGHT, 1.0, true)
+		_ring.reset()
 	else:
 		var defending: bool = state.phase == "defend_windup"
 		_action = "block" if defending else "windup"
@@ -49,9 +45,17 @@ func begin(state: Dictionary, speed: float) -> String:
 			_segment(_mid, state.defendSegments.mid)
 		_segment(_good, state.defendSegments.good if defending else state.windupZone)
 		_move_cursor(0.0)
+	$Instruction.text = title
 	started = Time.get_ticks_msec()
 	set_process(true)
 	return title
+
+
+func show_result(success: bool, elapsed_ms: int) -> void:
+	stop()
+	$Instruction.text = "Успех" if success else "Ошибка"
+	_ring.remaining = 1.0 - float(elapsed_ms) / _duration
+	_ring.show_result(success)
 
 
 func stop() -> void:
@@ -86,7 +90,7 @@ func _cursor(ms: int) -> float:
 func _process(_delta: float) -> void:
 	var ms := Time.get_ticks_msec() - started
 	if _action == "qte":
-		_remaining.set_anchor(SIDE_RIGHT, maxf(0.0, 1.0 - float(ms) / _duration), true)
+		_ring.remaining = 1.0 - float(ms) / _duration
 		if ms >= _duration:
 			_finish({"id": "qte", "key": null, "ms": ms})
 	else:
