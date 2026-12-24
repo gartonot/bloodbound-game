@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="304" height="68" viewBox="0 0 304 68">
+  <title>Скачать игру</title>
+  <defs>
+    <linearGradient id="gold" x2="0" y2="1">
+      <stop stop-color="#fff1ad"/>
+      <stop offset=".47" stop-color="#eca545"/>
+      <stop offset=".52" stop-color="#a65c25"/>
+      <stop offset="1" stop-color="#ffcf70"/>
+    </linearGradient>
+    <linearGradient id="ruby" x2="0" y2="1">
+      <stop stop-color="#d32945"/>
+      <stop offset=".5" stop-color="#ab1230"/>
+      <stop offset="1" stop-color="#650d2b"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#gold)" stroke="#35152a" stroke-width="2" d="M20 2H284L302 34 284 66H20L2 34Z"/>
+  <path fill="#300f23" d="M22 6H282L298 34 282 62H22L6 34Z"/>
+  <path fill="url(#ruby)" stroke="#f6b85d" d="M24 9H280L294 34 280 59H24L10 34Z"/>
+  <path fill="#ffb58c" opacity=".15" d="M25 10H279L274 15H30Z"/>
+  <path fill="url(#gold)" d="M48 12L70 34 48 56 26 34Z"/>
+  <path fill="#311428" d="M48 15L67 34 48 53 29 34Z"/>
+  <path fill="none" stroke="#ffdf8a" stroke-width="3" stroke-linejoin="round" d="M48 23V37M41 30L48 37 55 30M39 38V42H57V38"/>
+  <text x="84" y="42" font-family="Georgia, 'DejaVu Serif', serif" font-size="22" font-weight="bold" fill="#fff3cc">Скачать игру</text>
+  <path fill="url(#gold)" d="M269 26L275 34 269 42 263 34Z"/>
+</svg>
