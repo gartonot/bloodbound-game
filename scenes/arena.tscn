@@ -1,0 +1,48 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/arena.gd" id="1_arena"]
+[ext_resource type="Texture2D" path="res://assets/landscape.png" id="2_landscape"]
+[ext_resource type="Texture2D" path="res://assets/blue.png" id="3_blue"]
+[ext_resource type="Texture2D" path="res://assets/red.png" id="4_red"]
+
+[node name="Arena" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1152.0
+offset_bottom = 453.0
+mouse_filter = 2
+script = ExtResource("1_arena")
+
+[node name="Background" type="TextureRect" parent="."]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_landscape")
+expand_mode = 1
+
+[node name="BlueKnight" type="TextureRect" parent="."]
+texture_filter = 1
+layout_mode = 0
+offset_left = 88.0
+offset_top = 141.0
+offset_right = 586.0
+offset_bottom = 423.0
+mouse_filter = 2
+texture = ExtResource("3_blue")
+expand_mode = 1
+
+[node name="RedKnight" type="TextureRect" parent="."]
+texture_filter = 1
+layout_mode = 0
+offset_left = 566.0
+offset_top = 141.0
+offset_right = 1064.0
+offset_bottom = 423.0
+mouse_filter = 2
+texture = ExtResource("4_red")
+expand_mode = 1

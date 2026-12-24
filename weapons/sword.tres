@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="WeaponDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://weapons/weapon.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Меч"
+attacks = {
+  "light": {
+    "type": "light",
+    "name": "ударить",
+    "dmg": 14,
+    "cost": 2,
+    "zoneW": 0.25,
+    "qteTime": 1100,
+    "block": {
+      "mid": 0.62,
+      "good": 0.88,
+      "speed": 0.038
+    }
+  },
+  "medium": {
+    "type": "medium",
+    "name": "проткнуть",
+    "dmg": 22,
+    "cost": 4,
+    "zoneW": 0.15,
+    "qteTime": 850,
+    "block": {
+      "mid": 0.67,
+      "good": 0.92,
+      "speed": 0.052
+    }
+  },
+  "heavy": {
+    "type": "heavy",
+    "name": "разрубить",
+    "dmg": 30,
+    "cost": 6,
+    "zoneW": 0.08,
+    "qteTime": 650,
+    "block": {
+      "mid": 0.75,
+      "good": 0.96,
+      "speed": 0.06
+    }
+  }
+}

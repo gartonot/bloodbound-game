@@ -1,0 +1,104 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/fighter_stats.gd" id="1_script"]
+[ext_resource type="FontFile" path="res://assets/RuslanDisplay.ttf" id="2_font"]
+
+[sub_resource type="StyleBoxFlat" id="Style_empty"]
+bg_color = Color(0.094118, 0.086275, 0.14902, 1)
+
+[sub_resource type="StyleBoxFlat" id="Style_health"]
+bg_color = Color(0.623529, 0.215686, 0.282353, 1)
+
+[sub_resource type="StyleBoxFlat" id="Style_stamina"]
+bg_color = Color(0.596078, 0.439216, 0.180392, 1)
+
+[node name="FighterStats" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 312.0
+offset_bottom = 136.0
+mouse_filter = 2
+script = ExtResource("1_script")
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 0
+offset_right = 312.0
+offset_bottom = 40.0
+theme_override_colors/font_color = Color(0.513725, 0.792157, 1, 1)
+theme_override_colors/font_shadow_color = Color(0.070588, 0.054902, 0.109804, 1)
+theme_override_constants/shadow_offset_y = 2
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 29
+text = "Игрок 1"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="Health" type="ProgressBar" parent="."]
+layout_mode = 0
+offset_top = 46.0
+offset_right = 312.0
+offset_bottom = 72.0
+mouse_filter = 2
+theme_override_styles/background = SubResource("Style_empty")
+theme_override_styles/fill = SubResource("Style_health")
+value = 100.0
+show_percentage = false
+
+[node name="Amount" type="Label" parent="Health"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.941176, 0.847059, 1)
+theme_override_colors/font_shadow_color = Color(0.070588, 0.054902, 0.109804, 1)
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 15
+text = "Здоровье   100 / 100"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="Stamina" type="ProgressBar" parent="."]
+layout_mode = 0
+offset_top = 78.0
+offset_right = 312.0
+offset_bottom = 104.0
+mouse_filter = 2
+theme_override_styles/background = SubResource("Style_empty")
+theme_override_styles/fill = SubResource("Style_stamina")
+max_value = 10.0
+value = 10.0
+show_percentage = false
+
+[node name="Amount" type="Label" parent="Stamina"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.941176, 0.847059, 1)
+theme_override_colors/font_shadow_color = Color(0.070588, 0.054902, 0.109804, 1)
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 15
+text = "Выносливость   10 / 10"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="Effects" type="Label" parent="."]
+layout_mode = 0
+offset_left = -32.0
+offset_top = 106.0
+offset_right = 344.0
+offset_bottom = 133.0
+theme_override_colors/font_color = Color(1, 0.823529, 0.541176, 1)
+theme_override_colors/font_shadow_color = Color(0.070588, 0.054902, 0.109804, 1)
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
