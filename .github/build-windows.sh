@@ -41,4 +41,7 @@ test ! -e "${output%.exe}.pck"
 file "$output" | grep 'PE32+.*x86-64'
 # Godot appends the GDPC magic to the embedded pack.
 test "$(tail -c 4 "$output")" = GDPC
+# Inspect Windows resources separately from the embedded game pack.
+objcopy -O binary --only-section=.rsrc "$output" "$work/icons.bin"
+godot --script res://tools/check_icon.gd -- "$work/icons.bin"
 sha256sum "$output"
