@@ -13,7 +13,7 @@ if [[ -n ${RELEASE_TAG:-} && $RELEASE_TAG != "$tag" ]]; then
   echo "Release tag does not match the game version"; exit 1
 fi
 ref=HEAD
-asset="Bloodbound-$tag-windows-x86_64.exe"
+asset="Bloodbound.exe"
 existing=false
 if git show-ref --verify --quiet "refs/tags/$tag"; then
   git merge-base --is-ancestor "$tag" HEAD
