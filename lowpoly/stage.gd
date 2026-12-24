@@ -26,7 +26,7 @@ const SHAKE_TIME := 0.19
 var _intro_elapsed := INTRO_TIME
 var _shake_amplitude := 0.0
 var fighters: Array[Knight] = []
-var bridge := Bridge.new()
+@onready var bridge := Bridge.new()
 var _clock := 0.0
 var _state := {}
 var _motion := ["",""]
@@ -34,7 +34,7 @@ var _duration := .9
 var _elapsed := 1.0
 var _camera: Camera3D
 var _camera_rest: Vector2
-var _sparks := MeshInstance3D.new()
+@onready var _sparks := MeshInstance3D.new()
 var _burst := ImmediateMesh.new()
 var _glow := StandardMaterial3D.new()
 var _attacker := 0
